@@ -1,0 +1,164 @@
+# RubbishCleaner 配置文件示例
+# 复制到 ~/.config/rubbish-cleaner/config.toml 或运行 `rubbish-cleaner init-config`
+
+[general]
+# 删除模式:
+#   "trash"  - 优先移入系统回收站 (~/.local/share/Trash)，可随时恢复（推荐）
+#   "delete" - 直接永久删除（仍受白名单、受保护路径和天数阈值保护）
+mode = "trash"
+
+# 日志存放目录与最大保留份数
+log_dir = "~/.local/state/rubbish-cleaner/logs"
+max_log_files = 30
+
+# 清理完成后是否发送桌面通知（需要 notify-send）
+notify = false
+
+# 白名单：支持精确路径、目录前缀和通配符（命中后绝不清理）
+whitelist = [
+  "~/.ssh",
+  "~/.gnupg",
+  "~/.config",
+  "~/Projects/RubbishCleaner",
+  # "~/Downloads/important.iso",
+  # "*keep*",
+]
+
+[system_cache]
+enabled = true
+clean_user_cache = true
+user_cache_dir = "~/.cache"
+user_cache_min_age_days = 14
+user_cache_excludes = [
+  "fontconfig",
+  "mesa_shader_cache",
+  "mesa_shader_cache_db",
+  "nvidia",
+  "pip",
+  "uv",
+  "yarn",
+  "pnpm",
+  "go-build",
+  "yay",
+  "paru",
+  "thumbnails",
+]
+clean_thumbnails = true
+thumbnails_min_age_days = 30
+clean_trash = true
+trash_dir = "~/.local/share/Trash"
+trash_min_age_days = 14
+clean_tmp = true
+tmp_dir = "/tmp"
+tmp_min_age_days = 7
+clean_aur_cache = true
+aur_cache_dirs = [
+  "~/.cache/yay",
+  "~/.cache/paru/clone",
+]
+aur_cache_min_age_days = 14
+vacuum_user_journal = false
+journal_vacuum_time = "14d"
+run_paccache = false
+paccache_keep = 2
+
+[installers]
+enabled = true
+directories = ["~/Downloads"]
+min_age_days = 14
+max_depth = 1
+min_size_bytes = 0
+extensions = [
+  ".pkg.tar.zst",
+  ".pkg.tar.xz",
+  ".pkg.tar.gz",
+  ".deb",
+  ".rpm",
+  ".AppImage",
+  ".iso",
+  ".img",
+  ".dmg",
+  ".exe",
+  ".msi",
+  ".whl",
+  ".zip",
+  ".tar.gz",
+  ".tgz",
+  ".tar.xz",
+  ".tar.zst",
+  ".tar.bz2",
+  ".7z",
+  ".rar",
+]
+
+[dev_cache]
+enabled = true
+min_age_days = 14
+clean_pip = true
+clean_uv = true
+clean_npm = true
+clean_yarn = true
+clean_pnpm = true
+clean_cargo = true
+clean_go_build = true
+clean_gradle = false
+clean_docker_builder = false
+docker_until = "168h"
+custom_cache_dirs = []
+
+[build_artifacts]
+enabled = true
+roots = ["~/Projects"]
+max_depth = 4
+project_idle_days = 14
+node_modules_idle_days = 30
+python_cache_idle_days = 7
+clean_rust_target = true
+clean_node_modules = true
+clean_node_build = true
+clean_python_caches = true
+clean_cmake_build = true
+clean_jvm_build = true
+clean_dotnet_build = true
+skip_dir_names = [
+  ".git",
+  ".hg",
+  ".svn",
+  ".venv",
+  "venv",
+  ".idea",
+  ".vscode",
+]
+
+[large_files]
+enabled = true
+auto_clean = false
+directories = ["~"]
+min_size_mb = 200
+min_age_days = 0
+max_depth = 6
+max_results = 200
+exclude_dir_names = [
+  ".git",
+  ".hg",
+  ".svn",
+  ".cache",
+  ".local",
+  ".config",
+  ".cargo",
+  ".rustup",
+  ".npm",
+  ".pnpm-store",
+  ".gradle",
+  ".m2",
+  ".venv",
+  "venv",
+  "node_modules",
+  "target",
+  ".steam",
+  ".wine",
+  ".mozilla",
+  ".thunderbird",
+  ".gnupg",
+  ".ssh",
+]

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rubbish-cleaner"
+version = "0.1.0"
+description = "Safe, configurable daily junk, installer, cache, and build artifact cleaner for Linux"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+rubbish-cleaner = "rubbish_cleaner.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
